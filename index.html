@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perkenalan Manis</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: #f5e6d3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        background: #fff8f0;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+    }
+
+    h1 {
+        color: #7a5c3e;
+    }
+
+    p {
+        color: #8a6d4f;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #d8bfa3;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        background-color: #c9a982;
+    }
+
+    #noBtn {
+        background-color: #eee;
+        position: absolute;
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 18px;
+        color: #6b4f3a;
+        display: none;
+    }
+
+    /* Stiker dekorasi */
+    .sticker {
+        position: absolute;
+        font-size: 30px;
+        opacity: 0.8;
+    }
+
+    .sticker1 { top: -10px; left: -10px; }
+    .sticker2 { bottom: -10px; right: -10px; }
+    .sticker3 { top: -10px; right: -10px; }
+    .sticker4 { bottom: -10px; left: -10px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="sticker sticker1">🌸</div>
+    <div class="sticker sticker2">✨</div>
+    <div class="sticker sticker3">💖</div>
+    <div class="sticker sticker4">🌷</div>
+
+    <h1>Halo, aku ingin mengenalmu 😊</h1>
+    <p>Maukah kamu membuka cerita indah bersama?</p>
+
+    <button id="yesBtn">Mau 💕</button>
+    <button id="noBtn">Tidak 🙈</button>
+
+    <div class="message" id="message">
+        Terima kasih sudah memilih "Mau" 🌷<br>
+        Semoga ini menjadi awal dari sesuatu yang indah ✨
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Tombol "Tidak" kabur terus
+    noBtn.addEventListener("mouseover", () => {
+        const container = document.querySelector(".container");
+        const maxX = container.offsetWidth - noBtn.offsetWidth;
+        const maxY = container.offsetHeight - noBtn.offsetHeight;
+
+        const randX = Math.random() * maxX;
+        const randY = Math.random() * maxY;
+
+        noBtn.style.left = randX + "px";
+        noBtn.style.top = randY + "px";
+    });
+
+    // Saat klik "Mau"
+    yesBtn.addEventListener("click", () => {
+        message.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
